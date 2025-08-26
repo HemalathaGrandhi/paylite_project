@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "Paylite API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"hema\",\"password\":\"hema123\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/register/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login (JWT Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"hema\",\"password\":\"hema123\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/token/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "token"
+          ]
+        }
+      }
+    },
+    {
+      "name": "View Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <ACCESS_TOKEN>"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/me/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "me"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Merchant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <ACCESS_TOKEN>"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Amazon\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/merchants/create/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "merchants",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Make Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <ACCESS_TOKEN>"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"merchant_id\":1,\"amount\":200,\"idempotency_key\":\"tx123\"}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/payments/charge/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1:8000"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "charge"
+          ]
+        }
+      }
+    }
+  ]
+}
